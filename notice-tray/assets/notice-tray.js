@@ -137,7 +137,9 @@
 		var live = document.createElement( 'span' );
 		live.className = 'screen-reader-text';
 		live.setAttribute( 'aria-live', 'polite' );
-		panel.appendChild( live );
+		// Keep the live region outside the panel: a hidden panel is not in the
+		// accessibility tree, so changes made while the tray is closed would go unannounced.
+		document.body.appendChild( live );
 
 		button.setAttribute( 'role', 'button' );
 		button.setAttribute( 'aria-controls', panel.id );
