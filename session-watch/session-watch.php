@@ -779,15 +779,21 @@ function session_watch_render_person( $user_id, $person, $threshold, $me, $curre
 	$count     = count( $person['sessions'] );
 	$only_this = $user_id === $me && 1 === $count && isset( $person['sessions'][ $current ] );
 	if ( $can_edit && ! $only_this ) {
+		$end_user_attrs = array(
+			'class'        => 'button sw-end-user',
+			'data-sw-name' => $user_id === $me ? '' : $user->display_name,
+		);
+		if ( $user_id !== $me ) {
+			// Every row has the same visible label, so name the person for screen reader users. The label text comes first so it stays inside the accessible name.
+			/* translators: %s: person's name. */
+			$end_user_attrs['aria-label'] = sprintf( __( 'Sign out everywhere: %s', 'session-watch' ), $user->display_name );
+		}
 		session_watch_action_button(
 			'session_watch_end_user',
 			'session_watch_end_user_' . $user_id,
 			array( 'user_id' => $user_id ),
 			$user_id === $me ? __( 'Sign out my other devices', 'session-watch' ) : __( 'Sign out everywhere', 'session-watch' ),
-			array(
-				'class'        => 'button sw-end-user',
-				'data-sw-name' => $user_id === $me ? '' : $user->display_name,
-			)
+			$end_user_attrs
 		);
 	}
 	echo '</td></tr>';
