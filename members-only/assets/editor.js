@@ -46,7 +46,11 @@
 				return a.roles.length ? names( a.roles, data.roles ) : __( 'nobody yet: choose a role', 'members-only' );
 			case 'memberships':
 				return a.memberships.length
-					? names( a.memberships, data.memberships )
+					? sprintf(
+							/* translators: %s: membership names. */
+							__( 'Members of %s', 'members-only' ),
+							names( a.memberships, data.memberships )
+					  )
 					: __( 'nobody yet: choose a membership', 'members-only' );
 			case 'courses':
 				return a.courses.length
