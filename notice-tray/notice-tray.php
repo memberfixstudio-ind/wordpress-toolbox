@@ -199,7 +199,8 @@ function notice_tray_enqueue() {
 		'notice-tray',
 		'noticeTray',
 		array(
-			'keep'     => implode( ',', array_filter( array_map( 'trim', array_map( 'strval', (array) $keep ) ) ) ),
+			// One entry per selector, so a single invalid one cannot disable the rest.
+			'keep'     => array_values( array_filter( array_map( 'trim', array_filter( (array) $keep, 'is_string' ) ) ) ),
 			'pauseUrl' => notice_tray_toggle_url( true ),
 			'i18n'     => array(
 				'title'      => __( 'Notices', 'notice-tray' ),

@@ -28,15 +28,18 @@
 	}
 
 	function matchesKeep( el ) {
-		if ( ! config.keep ) {
-			return false;
-		}
-		try {
-			return el.matches( config.keep );
-		} catch ( e ) {
-			// An invalid selector from the filter should not break the admin.
-			return false;
-		}
+		var selectors = [].concat( config.keep || [] );
+
+		// Test each selector on its own: one invalid selector from the filter
+		// would otherwise make matches() throw and drop every other rule, so
+		// errors would be moved into the tray.
+		return selectors.some( function ( selector ) {
+			try {
+				return el.matches( selector );
+			} catch ( e ) {
+				return false;
+			}
+		} );
 	}
 
 	function collectNotices() {
