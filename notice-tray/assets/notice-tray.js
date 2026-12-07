@@ -236,6 +236,33 @@
 			}
 		} );
 
+		// The panel sits at the end of the page, so without this Tab would leave it
+		// for the browser UI. Keep Tab and Shift+Tab cycling inside the open dialog.
+		panel.addEventListener( 'keydown', function ( event ) {
+			if ( event.key !== 'Tab' ) {
+				return;
+			}
+			var focusable = Array.prototype.filter.call(
+				panel.querySelectorAll( 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled])' ),
+				function ( el ) {
+					return el.getClientRects().length > 0;
+				}
+			);
+			if ( ! focusable.length ) {
+				return;
+			}
+			var first = focusable[ 0 ];
+			var last = focusable[ focusable.length - 1 ];
+			var active = document.activeElement;
+			if ( event.shiftKey && ( active === first || active === list ) ) {
+				event.preventDefault();
+				last.focus();
+			} else if ( ! event.shiftKey && active === last ) {
+				event.preventDefault();
+				first.focus();
+			}
+		} );
+
 		document.addEventListener( 'click', function ( event ) {
 			if ( isOpen() && ! panel.contains( event.target ) && ! node.contains( event.target ) ) {
 				hide( false );
