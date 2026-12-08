@@ -33,6 +33,20 @@ const SESSION_WATCH_PAGE = 'session-watch';
 const SESSION_WATCH_PER_PAGE = 20;
 
 /**
+ * People listed per page.
+ *
+ * @return int
+ */
+function session_watch_per_page() {
+	/**
+	 * Filters how many people are listed per page on Users → Signed in.
+	 *
+	 * @param int $per_page Default 20.
+	 */
+	return max( 1, (int) apply_filters( 'session_watch_per_page', SESSION_WATCH_PER_PAGE ) );
+}
+
+/**
  * Load translations shipped in /languages.
  */
 function session_watch_load_textdomain() {
@@ -635,9 +649,10 @@ function session_watch_render_page() {
 	echo '</form>';
 	echo '</div>';
 
-	$total_pages = max( 1, (int) ceil( count( $list ) / SESSION_WATCH_PER_PAGE ) );
+	$per_page    = session_watch_per_page();
+	$total_pages = max( 1, (int) ceil( count( $list ) / $per_page ) );
 	$paged       = min( $paged, $total_pages );
-	$page_people = array_slice( $list, ( $paged - 1 ) * SESSION_WATCH_PER_PAGE, SESSION_WATCH_PER_PAGE, true );
+	$page_people = array_slice( $list, ( $paged - 1 ) * $per_page, $per_page, true );
 
 	cache_users( array_keys( $page_people ) );
 

@@ -24,7 +24,7 @@ WordPress keeps a list of every browser each person is logged in on, but only sh
 
 = For developers =
 
-Filters: `session_watch_capability`, `session_watch_ip_threshold`, `session_watch_device`. Action: `session_watch_sessions_ended` ( $user_id, $count, $scope ).
+Filters: `session_watch_capability`, `session_watch_ip_threshold`, `session_watch_per_page`, `session_watch_device`. Action: `session_watch_sessions_ended` ( $user_id, $count, $scope ).
 
 == Installation ==
 

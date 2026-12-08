@@ -33,6 +33,7 @@ From **Users → All Users**, click a number in the *Signed in* column to see th
 | --- | --- | --- |
 | `session_watch_capability` | filter | Capability needed to open the screen. Default `edit_users`. Ending a person's sessions also needs `edit_user` for that person. |
 | `session_watch_ip_threshold` | filter | How many different IP addresses flag an account. Default `2`. |
+| `session_watch_per_page` | filter | How many people are listed per page. Default `20`, minimum `1`. |
 | `session_watch_device` | filter | Change how a device is described (`$device` with `label` and `type`, `$user_agent`). |
 | `session_watch_sessions_ended` | action | Fires after sessions are ended (`$user_id`, `$count`, `$scope` of `one`, `user` or `others`). Useful for an audit log. |
 
