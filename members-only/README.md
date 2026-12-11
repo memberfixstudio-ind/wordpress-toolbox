@@ -42,6 +42,7 @@ It works in posts, pages and block-theme templates.
 | --- | --- | --- |
 | `members_only_can_view` | filter | Final say on whether a user sees a section (`$can`, `$args` with `audience`, `roles`, `memberships`, `courses`, `$user_id`). Use it to add your own rules. |
 | `members_only_show_to_editors` | filter | Whether people who can edit the post see hidden sections with a label. Default `true` (`$show`, `$args`, `$post_id`). |
+| `members_only_editor_choices_limit` | filter | How many memberships or courses the sidebar lists, 200 by default, in title order (`$limit`, `$post_type`). Raise it on sites with more. |
 | `members_only_prompt_html` | filter | Change the message box, or return `''` to show nothing (`$html`, `$args`, `$user_id`). |
 
 Let a paid WooCommerce customer see "signed-in" sections only after their first order:

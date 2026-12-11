@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New `members_only_editor_choices_limit` filter: sites with more than 200 memberships or courses can raise the number the sidebar pickers list.
 - The "Shown to" bar in the editor now reads "Members of ..." for MemberPress audiences, matching the label editors see on the front end.
 
 ## 1.0.0

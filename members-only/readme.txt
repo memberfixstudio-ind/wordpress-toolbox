@@ -22,7 +22,7 @@ Members Only is a container block. Put any blocks inside it and choose who sees 
 
 = For developers =
 
-Filters: `members_only_can_view` ( $can, $args, $user_id ), `members_only_show_to_editors` ( $show, $args, $post_id ), `members_only_prompt_html` ( $html, $args, $user_id ).
+Filters: `members_only_can_view` ( $can, $args, $user_id ), `members_only_show_to_editors` ( $show, $args, $post_id ), `members_only_prompt_html` ( $html, $args, $user_id ), `members_only_editor_choices_limit` ( $limit, $post_type ).
 
 == Installation ==
 

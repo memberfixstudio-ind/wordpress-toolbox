@@ -110,11 +110,19 @@ function members_only_post_choices( $post_type, $available ) {
 		return array();
 	}
 
+	/**
+	 * Filters how many memberships or courses the block's sidebar pickers list.
+	 *
+	 * @param int    $limit     Maximum posts per picker, 200 by default.
+	 * @param string $post_type Post type being listed.
+	 */
+	$limit = max( 1, (int) apply_filters( 'members_only_editor_choices_limit', 200, $post_type ) );
+
 	$ids = get_posts(
 		array(
 			'post_type'              => $post_type,
 			'post_status'            => 'publish',
-			'numberposts'            => 200,
+			'numberposts'            => $limit,
 			'orderby'                => 'title',
 			'order'                  => 'ASC',
 			'fields'                 => 'ids',
