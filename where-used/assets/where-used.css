@@ -1,0 +1,93 @@
+/* Where Used. Small additions to the Media Library list view and attachment details. */
+
+.fixed .column-where_used {
+	width: 22%;
+}
+
+.where-used-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.where-used-list li {
+	margin: 0 0 6px;
+	line-height: 1.4;
+}
+
+.where-used-list li:last-child {
+	margin-bottom: 0;
+}
+
+.where-used-title a {
+	font-weight: 600;
+}
+
+.where-used-meta {
+	display: block;
+	color: #646970;
+	font-size: 12px;
+}
+
+.where-used-status {
+	display: inline-block;
+	padding: 0 6px;
+	border: 1px solid #c3c4c7;
+	border-radius: 999px;
+	color: #50575e;
+	font-size: 11px;
+	line-height: 18px;
+	vertical-align: 1px;
+}
+
+.where-used-more {
+	color: #646970;
+	font-style: italic;
+}
+
+.where-used-none {
+	margin: 0;
+	color: #646970;
+}
+
+.where-used-none::before {
+	content: "";
+	display: inline-block;
+	width: 8px;
+	height: 8px;
+	margin-right: 6px;
+	border: 2px solid #8c8f94;
+	border-radius: 50%;
+	vertical-align: 0;
+}
+
+/* Attachment details in the media modal and the Edit Media screen. */
+
+.compat-field-where_used th {
+	vertical-align: top;
+}
+
+.compat-field-where_used td .where-used-details {
+	padding-top: 6px;
+}
+
+.media-modal .compat-field-where_used .where-used-list li {
+	margin-bottom: 8px;
+}
+
+.compat-field-where_used .help {
+	margin-top: 6px;
+}
+
+@media (forced-colors: active) {
+	.where-used-status,
+	.where-used-none::before {
+		border-color: CanvasText;
+	}
+}
+
+/* Sidebar box on the Edit Media screen. */
+
+#where-used .where-used-details .description {
+	margin: 8px 0 0;
+}
