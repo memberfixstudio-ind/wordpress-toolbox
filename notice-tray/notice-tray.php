@@ -98,7 +98,11 @@ function notice_tray_handle_toggle() {
 	check_admin_referer( 'notice_tray_toggle' );
 
 	if ( ! current_user_can( 'read' ) ) {
-		wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'notice-tray' ), 403 );
+		wp_die(
+			esc_html__( 'Sorry, you are not allowed to do that.', 'notice-tray' ),
+			'',
+			array( 'response' => 403 )
+		);
 	}
 
 	$pause = isset( $_GET['pause'] ) && '1' === sanitize_key( wp_unslash( $_GET['pause'] ) );
