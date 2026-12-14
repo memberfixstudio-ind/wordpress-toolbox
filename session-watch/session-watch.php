@@ -684,7 +684,7 @@ function session_watch_render_page() {
 	echo '</tbody></table>';
 
 	if ( $total_pages > 1 ) {
-		echo '<div class="tablenav bottom"><nav class="tablenav-pages" aria-label="' . esc_attr__( 'Signed-in users navigation', 'session-watch' ) . '">';
+		echo '<div class="tablenav bottom"><nav class="tablenav-pages" aria-label="' . esc_attr__( 'Signed-in users pages', 'session-watch' ) . '">';
 		echo wp_kses_post(
 			paginate_links(
 				array(
