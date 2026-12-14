@@ -684,7 +684,7 @@ function session_watch_render_page() {
 	echo '</tbody></table>';
 
 	if ( $total_pages > 1 ) {
-		echo '<div class="tablenav bottom"><div class="tablenav-pages">';
+		echo '<div class="tablenav bottom"><nav class="tablenav-pages" aria-label="' . esc_attr__( 'Signed-in users navigation', 'session-watch' ) . '">';
 		echo wp_kses_post(
 			paginate_links(
 				array(
@@ -695,7 +695,7 @@ function session_watch_render_page() {
 				)
 			)
 		);
-		echo '</div></div>';
+		echo '</nav></div>';
 	}
 
 	echo '<p class="sw-footnote">' . esc_html__( 'Several IP addresses is a hint, not proof: phones switch between Wi-Fi and mobile data, and VPNs change addresses too.', 'session-watch' ) . '</p>';
