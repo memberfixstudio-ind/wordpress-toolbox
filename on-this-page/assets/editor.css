@@ -1,0 +1,31 @@
+/* On This Page: editor preview and sidebar. */
+
+.wp-block-on-this-page-toc .on-this-page__link {
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.wp-block-on-this-page-toc .on-this-page__empty {
+	margin: 0;
+	opacity: 0.75;
+	font-style: italic;
+}
+
+.on-this-page-levels {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 12px;
+	margin-bottom: 8px;
+}
+
+.on-this-page-count,
+.on-this-page-tip {
+	margin: 0 0 16px;
+	color: #757575;
+	font-size: 12px;
+}
+
+.on-this-page-tip {
+	margin: 16px 0 0;
+}
