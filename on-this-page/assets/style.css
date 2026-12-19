@@ -1,0 +1,108 @@
+/* On This Page: front end and editor preview. */
+
+.wp-block-on-this-page-toc {
+	--on-this-page-accent: currentColor;
+	box-sizing: border-box;
+	margin-block: 1.5em;
+	padding: 1em 1.25em;
+	border-inline-start: 3px solid var(--on-this-page-accent);
+	border-radius: 2px;
+	background: rgba(127, 127, 127, 0.07);
+	font-size: 0.95em;
+	line-height: 1.5;
+}
+
+.wp-block-on-this-page-toc .on-this-page__title {
+	margin: 0 0 0.5em;
+	font-weight: 600;
+	letter-spacing: 0.01em;
+}
+
+.wp-block-on-this-page-toc .on-this-page__list {
+	margin: 0;
+	padding-inline-start: 1.25em;
+}
+
+.wp-block-on-this-page-toc ul ul,
+.wp-block-on-this-page-toc ol ol {
+	margin: 0.25em 0;
+	padding-inline-start: 1.25em;
+}
+
+.wp-block-on-this-page-toc li {
+	margin: 0.25em 0;
+}
+
+.wp-block-on-this-page-toc ol {
+	list-style: decimal;
+}
+
+.wp-block-on-this-page-toc ol ol {
+	list-style: lower-alpha;
+}
+
+.wp-block-on-this-page-toc a {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.wp-block-on-this-page-toc a:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+	border-radius: 2px;
+}
+
+/* The section being read, marked by view.js. */
+.wp-block-on-this-page-toc a[aria-current="location"] {
+	font-weight: 600;
+	text-decoration-thickness: 2px;
+}
+
+/* Collapsible variant. */
+.wp-block-on-this-page-toc .on-this-page__details > summary {
+	margin: 0;
+	cursor: pointer;
+	list-style-position: outside;
+	padding-inline-start: 0.1em;
+}
+
+.wp-block-on-this-page-toc .on-this-page__details[open] > summary {
+	margin-block-end: 0.5em;
+}
+
+.wp-block-on-this-page-toc summary:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+/* Land headings below a sticky admin bar or header instead of under it. */
+:where(h2, h3, h4, h5, h6)[id] {
+	scroll-margin-top: calc(var(--wp-admin--admin-bar--height, 0px) + 1.5rem);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html:has(.wp-block-on-this-page-toc) {
+		scroll-behavior: smooth;
+	}
+}
+
+@media (forced-colors: active) {
+	.wp-block-on-this-page-toc {
+		border: 1px solid CanvasText;
+		border-inline-start-width: 3px;
+	}
+
+	.wp-block-on-this-page-toc a[aria-current="location"] {
+		outline: 2px solid Highlight;
+		outline-offset: 2px;
+	}
+}
+
+/* A printed page has no use for jump links being collapsed. */
+@media print {
+	.wp-block-on-this-page-toc details::details-content {
+		content-visibility: visible;
+		height: auto;
+	}
+}

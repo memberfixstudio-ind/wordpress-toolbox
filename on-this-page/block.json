@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "on-this-page/toc",
+	"version": "1.0.0",
+	"title": "On This Page",
+	"category": "design",
+	"icon": "list-view",
+	"description": "A table of contents built from the headings on the page. It links to each section, updates itself when you edit the post and highlights where the reader is.",
+	"keywords": [ "table of contents", "toc", "contents", "headings", "jump links", "anchor" ],
+	"textdomain": "on-this-page",
+	"attributes": {
+		"title": { "type": "string", "default": "" },
+		"showTitle": { "type": "boolean", "default": true },
+		"minLevel": { "type": "integer", "enum": [ 2, 3, 4, 5, 6 ], "default": 2 },
+		"maxLevel": { "type": "integer", "enum": [ 2, 3, 4, 5, 6 ], "default": 3 },
+		"numbered": { "type": "boolean", "default": false },
+		"collapsible": { "type": "boolean", "default": false },
+		"startCollapsed": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"multiple": false,
+		"align": [ "wide" ],
+		"color": { "text": true, "background": true, "link": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "on-this-page-editor",
+	"editorStyle": "on-this-page-editor",
+	"style": "on-this-page",
+	"viewScript": "on-this-page-view"
+}
