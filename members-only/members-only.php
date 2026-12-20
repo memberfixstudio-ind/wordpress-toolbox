@@ -146,6 +146,10 @@ function members_only_post_choices( $post_type, $available ) {
 /**
  * Normalize the block attributes, since saved markup can be edited by hand.
  *
+ * Role slugs are cleaned with sanitize_text_field(), not sanitize_key(), because
+ * add_role() accepts mixed-case slugs and sanitize_key() would lowercase them,
+ * so a role like "Premium" would never match.
+ *
  * @param array $attributes Raw attributes.
  * @return array
  */
@@ -154,7 +158,7 @@ function members_only_attributes( $attributes ) {
 
 	return array(
 		'audience'    => in_array( $audience, MEMBERS_ONLY_AUDIENCES, true ) ? $audience : 'members',
-		'roles'       => array_values( array_filter( array_map( 'sanitize_key', (array) ( $attributes['roles'] ?? array() ) ) ) ),
+		'roles'       => array_values( array_filter( array_map( 'sanitize_text_field', (array) ( $attributes['roles'] ?? array() ) ) ) ),
 		'memberships' => array_values( array_filter( array_map( 'absint', (array) ( $attributes['memberships'] ?? array() ) ) ) ),
 		'courses'     => array_values( array_filter( array_map( 'absint', (array) ( $attributes['courses'] ?? array() ) ) ) ),
 		'showPrompt'  => ! isset( $attributes['showPrompt'] ) || (bool) $attributes['showPrompt'],
