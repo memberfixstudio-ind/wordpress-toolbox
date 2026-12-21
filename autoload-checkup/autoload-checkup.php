@@ -393,7 +393,7 @@ add_action( 'admin_menu', 'autoload_checkup_menu' );
  */
 function autoload_checkup_request_option( $nonce_prefix ) {
 	// phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Option names are arbitrary strings; the nonce below is tied to this exact name and it is only used in prepared queries.
-	$name = isset( $_POST['option'] ) ? (string) wp_unslash( $_POST['option'] ) : '';
+	$name = isset( $_POST['option'] ) && is_scalar( $_POST['option'] ) ? (string) wp_unslash( $_POST['option'] ) : '';
 
 	check_admin_referer( $nonce_prefix . $name );
 
