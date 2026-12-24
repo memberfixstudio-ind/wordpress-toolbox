@@ -42,7 +42,7 @@ add_filter( 'where_used_meta_keys', function ( $keys ) {
 } );
 ```
 
-How it works: each attachment gets a few search strings (`wp-image-123`, `"id":123` in a media block, the file path without its size suffix, and `[gallery`). A single `LIKE` query collects candidate posts for every file on the screen, then a regular expression confirms each match, so `wp-image-12` doesn't match `wp-image-120` and a navigation link's `"id":12` isn't mistaken for an image. Featured images and registered meta keys come from one `postmeta` query. Results are keyed on `wp_cache_get_last_changed( 'posts' )`, so they refresh as soon as any post is saved.
+How it works: each attachment gets a few search strings (`wp-image-123`, `"id":123` in a media block, the file path without its size suffix, and `[gallery`). A single `LIKE` query collects candidate posts for every file on the screen, then a regular expression confirms each match, so `wp-image-12` doesn't match `wp-image-120` and a navigation link's `"id":12` isn't mistaken for an image. Featured images and registered meta keys come from one `postmeta` query. Results are keyed on `wp_cache_get_last_changed( 'posts' )`, so they refresh as soon as any post is saved or a tracked meta field changes.
 
 The plugin only reads. It adds no tables or options, and the delete warning wraps WordPress's own nonce-protected *Delete Permanently* link.
 

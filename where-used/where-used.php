@@ -225,7 +225,7 @@ function where_used_raw( $id ) {
 		return $found[ $id ];
 	}
 
-	$last_changed = wp_cache_get_last_changed( 'posts' );
+	$last_changed = wp_cache_get_last_changed( 'posts' ) . ':' . wp_cache_get_last_changed( 'where_used' );
 	$cached       = wp_cache_get( $id . ':' . $last_changed, 'where_used' );
 	if ( is_array( $cached ) ) {
 		$found[ $id ] = $cached;
@@ -300,6 +300,24 @@ function where_used_raw( $id ) {
 
 	return $found[ $id ];
 }
+
+/**
+ * Forget cached results when a tracked meta key changes. Saving only post
+ * meta, e.g. set_post_thumbnail() or a custom field update, doesn't clear
+ * the posts cache, so cached lookups would stay stale for up to a day.
+ *
+ * @param int|int[] $meta_id   Meta ID (unused).
+ * @param int       $object_id Post ID (unused).
+ * @param string    $meta_key  Meta key.
+ */
+function where_used_meta_changed( $meta_id, $object_id, $meta_key ) {
+	if ( isset( where_used_meta_keys()[ $meta_key ] ) ) {
+		wp_cache_set( 'last_changed', microtime(), 'where_used' );
+	}
+}
+add_action( 'added_post_meta', 'where_used_meta_changed', 10, 3 );
+add_action( 'updated_post_meta', 'where_used_meta_changed', 10, 3 );
+add_action( 'deleted_post_meta', 'where_used_meta_changed', 10, 3 );
 
 /**
  * Every use of an attachment, ready to show to the current user.
