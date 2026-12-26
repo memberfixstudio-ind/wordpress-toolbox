@@ -212,6 +212,36 @@
 	font-size: 12px;
 }
 
+/* Right-to-left languages: the admin bar's secondary items sit on the left, so the tray opens there. */
+body.rtl .notice-tray-panel {
+	right: auto;
+	left: 12px;
+}
+
+body.rtl .notice-tray-close {
+	margin-right: auto;
+	margin-left: 0;
+}
+
+body.rtl #wpadminbar #wp-admin-bar-notice-tray .ab-label {
+	margin-right: 2px;
+	margin-left: 0;
+}
+
+body.rtl #wpadminbar #wp-admin-bar-notice-tray .notice-tray-count {
+	margin: 0 6px 0 0;
+}
+
+body.rtl .notice-tray-list > .notice-tray-item,
+body.rtl .notice-tray-list > .notice-tray-item.update-nag {
+	border-radius: 6px 0 0 6px;
+}
+
+body.rtl .notice-tray-list > .update-nag {
+	border-right: 4px solid #dba617;
+	border-left: 0;
+}
+
 /* Keep the button on phones, where WordPress hides most admin bar items. */
 @media screen and (max-width: 782px) {
 	#wpadminbar #wp-admin-bar-notice-tray {
@@ -241,6 +271,15 @@
 		top: 54px;
 		right: 8px;
 		max-width: calc(100vw - 16px);
+	}
+
+	body.rtl .notice-tray-panel {
+		right: auto;
+		left: 8px;
+	}
+
+	body.rtl #wpadminbar #wp-admin-bar-notice-tray .notice-tray-count {
+		margin: 0 -8px 0 0;
 	}
 }
 
