@@ -8,6 +8,7 @@ Each folder here is a complete plugin you can zip and upload. They follow the sa
 
 | Plugin | What it does | Added |
 | --- | --- | --- |
+| [**Last Seen**](last-seen/) | Records when each person was last on the site, not just when they last logged in. Adds a sortable **Last seen** column and *Seen this month*, *Away 90+ days* and *Not seen* views to **Users**, a CSV export and a dashboard summary, with MemberPress and LearnDash details when active. | 2026-12-26 |
 | [**On This Page**](on-this-page/) | A table of contents block built from the headings on the page. Adds missing anchors, stays in sync as you edit, highlights the section being read and can be numbered or collapsible. | 2026-12-19 |
 | [**Where Used**](where-used/) | Adds a **Used in** column to the Media Library and a **Used in** list to each file's details: the posts, pages, templates and featured images that use it, plus the site icon and logo. *Delete Permanently* warns when a file is still in use. | 2026-12-12 |
 | [**Autoload Checkup**](autoload-checkup/) | Adds **Tools → Autoload Checkup**: the options behind the Site Health "Autoloaded options" warning, largest first, with the plugin they likely come from. Stops autoloading the ones you pick, with one-click undo. Nothing is deleted. | 2026-12-05 |
