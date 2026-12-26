@@ -1,0 +1,223 @@
+/* Last Seen. Users column, profile row and dashboard widget. */
+
+.fixed .column-last_seen {
+	width: 17%;
+}
+
+/* Time with a coloured status dot. The words carry the meaning; the dot only helps scanning. */
+.last-seen-time {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	white-space: nowrap;
+}
+
+.last-seen-time time {
+	cursor: help;
+	text-decoration: underline dotted #a7aaad;
+	text-underline-offset: 3px;
+}
+
+.last-seen-dot {
+	flex: none;
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #8c8f94;
+}
+
+.last-seen-time.is-fresh .last-seen-dot {
+	background: #00a32a;
+}
+
+.last-seen-time.is-recent .last-seen-dot {
+	background: #2271b1;
+}
+
+.last-seen-time.is-quiet .last-seen-dot {
+	background: #dba617;
+}
+
+.last-seen-time.is-away .last-seen-dot {
+	background: #d63638;
+}
+
+.last-seen-time.is-never {
+	color: #646970;
+	font-style: italic;
+	white-space: normal;
+}
+
+.last-seen-time.is-never .last-seen-dot {
+	background: transparent;
+	border: 2px solid #a7aaad;
+	width: 4px;
+	height: 4px;
+}
+
+.last-seen-tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin-top: 4px;
+}
+
+.last-seen-tag {
+	display: inline-block;
+	padding: 0 7px;
+	border: 1px solid #c3c4c7;
+	border-radius: 999px;
+	color: #50575e;
+	font-size: 11px;
+	line-height: 18px;
+}
+
+.last-seen-tag.is-member {
+	border-color: #68de7c;
+	background: #edfaef;
+	color: #00450c;
+}
+
+/* Dashboard widget */
+.last-seen-tiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 8px;
+	margin: 0 0 16px;
+	padding: 0;
+	list-style: none;
+}
+
+.last-seen-tile {
+	margin: 0;
+}
+
+.last-seen-tile a {
+	display: block;
+	padding: 10px 12px;
+	border: 1px solid #dcdcde;
+	border-inline-start: 4px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	color: #1d2327;
+	text-decoration: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.last-seen-tile a:hover {
+	border-color: #8c8f94;
+}
+
+.last-seen-tile a:focus {
+	box-shadow: 0 0 0 2px var(--wp-admin-theme-color, #2271b1);
+	outline: 2px solid transparent;
+}
+
+.last-seen-tile.is-week a {
+	border-inline-start-color: #00a32a;
+}
+
+.last-seen-tile.is-month a {
+	border-inline-start-color: #2271b1;
+}
+
+.last-seen-tile.is-away a {
+	border-inline-start-color: #d63638;
+}
+
+.last-seen-tile-count {
+	display: block;
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.last-seen-tile-label {
+	display: block;
+	color: #50575e;
+	font-size: 12px;
+}
+
+.last-seen-heading {
+	margin: 0 0 8px;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+#last_seen_activity .last-seen-recent {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.last-seen-recent li {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 6px 0;
+	border-top: 1px solid #f0f0f1;
+}
+
+.last-seen-recent li:first-child {
+	border-top: 0;
+}
+
+.last-seen-avatar {
+	flex: none;
+	border-radius: 50%;
+}
+
+.last-seen-who {
+	flex: 1;
+	min-width: 0;
+	overflow: hidden;
+	font-weight: 500;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.last-seen-recent .last-seen-time {
+	color: #50575e;
+	font-size: 12px;
+}
+
+.last-seen-empty,
+.last-seen-footnote {
+	color: #646970;
+}
+
+.last-seen-footnote {
+	margin: 12px 0 0;
+	padding-top: 10px;
+	border-top: 1px solid #f0f0f1;
+	font-size: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.last-seen-tile a {
+		transition: none;
+	}
+}
+
+/* Windows High Contrast: keep the dots and tile edges visible. */
+@media (forced-colors: active) {
+	.last-seen-dot {
+		background: CanvasText;
+		forced-color-adjust: none;
+	}
+
+	.last-seen-tile a {
+		border-inline-start-color: CanvasText;
+	}
+
+	.last-seen-tile a:focus {
+		outline: 2px solid Highlight;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.last-seen-time {
+		white-space: normal;
+	}
+}
