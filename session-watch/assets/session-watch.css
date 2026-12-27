@@ -315,3 +315,8 @@
 		flex-wrap: wrap;
 	}
 }
+
+.sw-only {
+	margin: 0 0 12px;
+	color: var(--sw-muted);
+}

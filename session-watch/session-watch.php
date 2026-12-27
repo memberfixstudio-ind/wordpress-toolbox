@@ -649,6 +649,18 @@ function session_watch_render_page() {
 	echo '</form>';
 	echo '</div>';
 
+	// Coming from the Users list, only one person is shown: say so and offer a way back.
+	$only_user = $only ? get_userdata( $only ) : false;
+	if ( $only_user ) {
+		echo '<p class="sw-only">';
+		printf(
+			/* translators: %s: person's name. */
+			esc_html__( 'Showing only %s.', 'session-watch' ),
+			'<strong>' . esc_html( $only_user->display_name ) . '</strong>'
+		); // phpcs:ignore WordPress.Security.EscapeOutput -- Name escaped above.
+		echo ' <a href="' . esc_url( session_watch_page_url() ) . '">' . esc_html__( 'Show everyone', 'session-watch' ) . '</a></p>';
+	}
+
 	$per_page    = session_watch_per_page();
 	$total_pages = max( 1, (int) ceil( count( $list ) / $per_page ) );
 	$paged       = min( $paged, $total_pages );
