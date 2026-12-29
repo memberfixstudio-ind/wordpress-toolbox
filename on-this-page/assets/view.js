@@ -30,6 +30,7 @@
 	}
 
 	var visible = new Set();
+	var atBottom = false;
 
 	function mark() {
 		var current = null;
@@ -43,6 +44,11 @@
 			if ( pairs[ i ].target.getBoundingClientRect().top < 0 ) {
 				current = pairs[ i ];
 			}
+		}
+
+		// At the very end of the page the last heading may never reach the top of the screen.
+		if ( atBottom ) {
+			current = pairs[ pairs.length - 1 ];
 		}
 
 		pairs.forEach( function ( pair ) {
@@ -71,4 +77,28 @@
 	pairs.forEach( function ( pair ) {
 		observer.observe( pair.target );
 	} );
+
+	var queued = false;
+
+	function checkBottom() {
+		queued = false;
+		var now =
+			window.pageYOffset > 0 &&
+			window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2;
+		if ( now !== atBottom ) {
+			atBottom = now;
+			mark();
+		}
+	}
+
+	window.addEventListener(
+		'scroll',
+		function () {
+			if ( ! queued ) {
+				queued = true;
+				window.requestAnimationFrame( checkBottom );
+			}
+		},
+		{ passive: true }
+	);
 } )();
