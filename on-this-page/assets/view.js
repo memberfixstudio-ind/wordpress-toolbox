@@ -78,10 +78,7 @@
 		observer.observe( pair.target );
 	} );
 
-	var queued = false;
-
 	function checkBottom() {
-		queued = false;
 		var now =
 			window.pageYOffset > 0 &&
 			window.innerHeight + window.pageYOffset >= document.documentElement.scrollHeight - 2;
@@ -91,14 +88,6 @@
 		}
 	}
 
-	window.addEventListener(
-		'scroll',
-		function () {
-			if ( ! queued ) {
-				queued = true;
-				window.requestAnimationFrame( checkBottom );
-			}
-		},
-		{ passive: true }
-	);
+	// The check is cheap and only calls mark() when the state flips, so no throttling is needed.
+	window.addEventListener( 'scroll', checkBottom, { passive: true } );
 } )();
