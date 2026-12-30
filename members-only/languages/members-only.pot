@@ -1,0 +1,235 @@
+# Copyright (C) 2026 Rohan Salave
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Members Only 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/memberfixstudio-ind/wordpress-toolbox/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: members-only\n"
+
+#. %d: post ID.
+#: members-only.php:140
+msgid "Untitled (#%d)"
+msgstr ""
+
+#: members-only.php:247
+msgid "signed-out visitors"
+msgstr ""
+
+#: members-only.php:254
+msgid "nobody (no roles chosen)"
+msgstr ""
+
+#: members-only.php:257
+msgid "nobody (no memberships chosen)"
+msgstr ""
+
+#. %s: membership names.
+#: members-only.php:260
+msgid "members of %s"
+msgstr ""
+
+#: members-only.php:263
+msgid "nobody (no courses chosen)"
+msgstr ""
+
+#. %s: course names.
+#: members-only.php:266
+msgid "students of %s"
+msgstr ""
+
+#: members-only.php:268
+msgid "signed-in visitors"
+msgstr ""
+
+#. %s: who can see the section, e.g. "Signed-out visitors".
+#: members-only.php:321
+msgid "Members Only: shown to %s. You see it because you can edit this page."
+msgstr ""
+
+#: members-only.php:351
+msgid "This section is for members with different access. If you think you should see it, contact the site's team."
+msgstr ""
+
+#: members-only.php:353
+msgid "This section is for members. Log in to see it."
+msgstr ""
+
+#: members-only.php:367
+msgid "Log in"
+msgstr ""
+
+#: members-only.php:373
+msgid "Create an account"
+msgstr ""
+
+#: assets/editor.js:44 assets/editor.js:115
+msgid "Signed-out visitors"
+msgstr ""
+
+#: assets/editor.js:46
+msgid "nobody yet: choose a role"
+msgstr ""
+
+#. %s: membership names.
+#: assets/editor.js:51
+msgid "Members of %s"
+msgstr ""
+
+#. %s: membership names.
+#: assets/editor.js:54
+msgid "nobody yet: choose a membership"
+msgstr ""
+
+#. %s: course names.
+#: assets/editor.js:59
+msgid "Students of %s"
+msgstr ""
+
+#. %s: course names.
+#: assets/editor.js:62
+msgid "nobody yet: choose a course"
+msgstr ""
+
+#: assets/editor.js:64 assets/editor.js:114
+msgid "Signed-in visitors"
+msgstr ""
+
+#: assets/editor.js:116
+msgid "Chosen roles"
+msgstr ""
+
+#: assets/editor.js:119
+msgid "MemberPress members"
+msgstr ""
+
+#: assets/editor.js:122
+msgid "LearnDash students"
+msgstr ""
+
+#: assets/editor.js:131
+msgid "Add what this audience should see…"
+msgstr ""
+
+#: assets/editor.js:143
+msgid "Who can see this"
+msgstr ""
+
+#: assets/editor.js:145
+msgid "Show this section to"
+msgstr ""
+
+#: assets/editor.js:155
+msgid "Roles"
+msgstr ""
+
+#: assets/editor.js:158
+msgid "No roles found."
+msgstr ""
+
+#: assets/editor.js:163
+msgid "Any of these memberships"
+msgstr ""
+
+#: assets/editor.js:167
+msgid "No published memberships yet."
+msgstr ""
+
+#: assets/editor.js:168
+msgid "MemberPress is not active, so nobody sees this section."
+msgstr ""
+
+#: assets/editor.js:173
+msgid "Enrolled in any of these courses"
+msgstr ""
+
+#: assets/editor.js:177
+msgid "No published courses yet."
+msgstr ""
+
+#: assets/editor.js:178
+msgid "LearnDash is not active, so nobody sees this section."
+msgstr ""
+
+#: assets/editor.js:185
+msgid "Nobody can see this section until you choose at least one."
+msgstr ""
+
+#: assets/editor.js:191
+msgid "Everyone else"
+msgstr ""
+
+#: assets/editor.js:193
+msgid "Show a short message instead"
+msgstr ""
+
+#: assets/editor.js:195
+msgid "Signed-out visitors also get a Log in button that brings them back here."
+msgstr ""
+
+#: assets/editor.js:196
+msgid "The section simply disappears for everyone else."
+msgstr ""
+
+#: assets/editor.js:205
+msgid "Message"
+msgstr ""
+
+#: assets/editor.js:206
+msgid "Leave empty for \"This section is for members. Log in to see it.\""
+msgstr ""
+
+#: assets/editor.js:222 block.json
+msgid "Members Only"
+msgstr ""
+
+#. %s: who can see the section.
+#: assets/editor.js:226
+msgid "Shown to: %s"
+msgstr ""
+
+#: assets/editor.js:235
+msgid "Others see a sign-in message"
+msgstr ""
+
+#: block.json
+msgid "Show the blocks inside only to signed-in visitors, signed-out visitors, chosen roles, MemberPress members or LearnDash students. Everyone else sees a short sign-in prompt, or nothing."
+msgstr ""
+
+#. block keyword
+#: block.json
+msgid "logged in"
+msgstr ""
+
+#. block keyword
+#: block.json
+msgid "restrict"
+msgstr ""
+
+#. block keyword
+#: block.json
+msgid "members"
+msgstr ""
+
+#. block keyword
+#: block.json
+msgid "private"
+msgstr ""
+
+#. block keyword
+#: block.json
+msgid "memberpress"
+msgstr ""
+
+#. block keyword
+#: block.json
+msgid "learndash"
+msgstr ""
+
+#. block keyword
+#: block.json
+msgid "visibility"
+msgstr ""
+

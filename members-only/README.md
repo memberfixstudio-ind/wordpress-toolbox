@@ -76,6 +76,7 @@ block.json             Block metadata (apiVersion 3)
 assets/editor.js       Editor: container, sidebar controls, "Shown to" bar
 assets/editor.css      Editor outline and bar
 assets/style.css       Front-end message box and the editor-only label
+languages/             members-only.pot, the translation template
 ```
 
 ## License
