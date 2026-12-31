@@ -600,13 +600,13 @@ function autoload_checkup_render_page() {
 	echo '<span class="ac-stat-note">' . esc_html( sprintf( _n( '%s option stopped', '%s options stopped', count( $stopped ), 'autoload-checkup' ), number_format_i18n( count( $stopped ) ) ) ) . '</span></li>';
 	echo '</ul>';
 
-	echo '<h2>' . esc_html__( 'Largest autoloaded options', 'autoload-checkup' ) . '</h2>';
+	echo '<h2 id="ac-largest-heading">' . esc_html__( 'Largest autoloaded options', 'autoload-checkup' ) . '</h2>';
 
 	if ( ! $data['rows'] ) {
 		/* translators: %s: size such as "1 KB". */
 		echo '<p class="ac-empty">' . esc_html( sprintf( __( 'No autoloaded option is %s or larger. Nothing to tidy up here.', 'autoload-checkup' ), size_format( $data['min'] ) ) ) . '</p>';
 	} else {
-		echo '<table class="widefat striped ac-table"><thead><tr>';
+		echo '<table class="widefat striped ac-table" aria-labelledby="ac-largest-heading"><thead><tr>';
 		echo '<th scope="col">' . esc_html__( 'Option', 'autoload-checkup' ) . '</th>';
 		echo '<th scope="col">' . esc_html__( 'Likely from', 'autoload-checkup' ) . '</th>';
 		echo '<th scope="col" class="ac-col-size">' . esc_html__( 'Size', 'autoload-checkup' ) . '</th>';
@@ -635,9 +635,9 @@ function autoload_checkup_render_page() {
 	}
 
 	if ( $stopped ) {
-		echo '<h2>' . esc_html__( 'Stopped from here', 'autoload-checkup' ) . '</h2>';
+		echo '<h2 id="ac-stopped-heading">' . esc_html__( 'Stopped from here', 'autoload-checkup' ) . '</h2>';
 		echo '<p class="ac-hint">' . esc_html__( 'If something looks wrong after a change, autoload the option again. A plugin that saves its settings may also switch autoload back on by itself.', 'autoload-checkup' ) . '</p>';
-		echo '<table class="widefat striped ac-table ac-stopped"><thead><tr>';
+		echo '<table class="widefat striped ac-table ac-stopped" aria-labelledby="ac-stopped-heading"><thead><tr>';
 		echo '<th scope="col">' . esc_html__( 'Option', 'autoload-checkup' ) . '</th>';
 		echo '<th scope="col">' . esc_html__( 'Status', 'autoload-checkup' ) . '</th>';
 		echo '<th scope="col">' . esc_html__( 'Stopped', 'autoload-checkup' ) . '</th>';
